@@ -48,8 +48,8 @@ heat=max(heat,tg(q,s.x,H,.07+.07*s.z,s.w*6.283,t,fi));
 top=max(top,H*clamp(1.-abs(u.x-s.x)/(.15),0.,1.));}
 float tu=fb(vec2(q.x*9.+(f3(vec2(q.x*2.1,q.y*1.4-t*1.7+sd))-.5)*2.6,q.y*1.2-t*2.7+sd));
 float tu2=f3(vec2(q.x*19.+sd,q.y*2.8-t*5.2));
-float fl=n(vec2(q.x*38.,q.y*3.-t*6.));
-return heat*1.2*(.9+.2*gs)-(tu*.55+tu2*.3)*(.12+q.y*1.2)-fl*.2*(.08+q.y*1.4);}
+float fl=n(vec2(q.x*38.,q.y*3.-t*6.));float e3=n(vec2(q.x*47.,q.y*7.-t*9.));
+return heat*1.2*(.9+.2*gs)-(tu*.55+tu2*.3)*(.12+q.y*1.2)-fl*.2*(.08+q.y*1.4)-e3*.18*(1.25-clamp(heat,0.,1.))*(.15+q.y*1.2);}
 vec3 fcol(float f,float y){
 vec3 c=mix(vec3(.5,.09,.02),vec3(1.,.4,.07),smoothstep(.08,.4,f));
 c=mix(c,vec3(1.,.6,.22),smoothstep(.55,1.05,f));
@@ -62,21 +62,23 @@ float fF=flame(u,t,0.,Ae,hF,tF);
 float top=max(tB*.9,tF);
 vec2 cc=vec2(Ae*.5,.5),dd=u-cc;float rr=length(dd),sa=1.1*exp(-rr*rr*4.)*(.7+.3*sin(t*.5));
 vec2 us=cc+mat2(cos(sa),-sin(sa),sin(sa),cos(sa))*dd;
-float nr=exp(-max(u.y-max(tB*.9,tF),0.)*2.2);
+float nr=exp(-max(u.y-max(tB*.9,tF),0.)*2.2);float near=exp(-max(u.y-top,0.)*2.2);float lf=mix(.5,1.,exp(-max(u.y-top*.7,0.)*1.3));
 vec2 sp=vec2(us.x*1.1+(f3(vec2(u.y*7.-t*2.4,u.x*2.))-.5)*.05*nr,us.y*.9-t*.3);
 vec2 w2=vec2(f3(sp*1.3+vec2(t*.1,0.)),f3(sp*1.3+vec2(5.2,t*.12)))-.5;
 vec2 sq=sp*vec2(2.1,1.35)+w2*1.2;float b0=fb(sq);float sm=b0*.62+.38*(1.-abs(fb(sq*1.6+vec2(3.,1.))*2.-1.));
 float E=mix(.1,1.,exp(-max(u.y-top*.85,0.)*1.7));
 float sd=smoothstep(.33,.66,sm)*(.2+.8*E);
 float lit=clamp(.5+(fb(sq-vec2(0.,.06))-b0)*11.,0.,1.);
-vec3 sc=mix(vec3(.09,.12,.24),vec3(.93,.94,.98),lit*.72+sm*.28);
+vec3 sc=mix(vec3(.07,.1,.21),vec3(.93,.94,.98),(lit*.72+sm*.28)*lf);
 sc=mix(sc,sc*vec3(.85,.95,1.2),smoothstep(.3,1.,u.y)*.8);
-float near=exp(-max(u.y-top,0.)*2.2);
 sc+=vec3(1.,.42,.12)*(near*.3+clamp(hF,0.,1.)*.3);
 vec3 col=mix(vec3(.04,.075,.17),vec3(.15,.27,.6),smoothstep(0.,1.,u.y)*.8);
 float bB=smoothstep(-.02,.55,fB);
 col=mix(col,fcol(fB*.8,u.y)*vec3(.9,.6,.5),bB*.55);
 col=mix(col,sc,sd*.8);
+float up=u.y-top*.9;float tz=smoothstep(-.02,.06,up)*exp(-max(up,0.)*4.5);
+float soot=smoothstep(.3,.85,f4(vec2(u.x*5.+sp.x*.5,u.y*1.7-t*1.5)))*tz;
+col=mix(col,vec3(.07,.06,.1),soot*.5);
 float fk=1.+.07*sin(t*11.+sin(t*2.)*3.);
 col+=vec3(1.,.38,.08)*pow(clamp(hF,0.,1.),1.6)*.5*fk;
 float bF=smoothstep(-.02,.58,fF);
@@ -97,9 +99,7 @@ col+=(h(gl_FragCoord.xy+t)-.5)/255.;
 float a=1.;
 if(X>0.){float nz=fb(u*2.4+vec2(3.,9.));float e=nz*.45+u.y*.8-(X*1.45-.15);
 a=smoothstep(-.004,.02,e);float g2=smoothstep(-.07,0.,e)*(1.-smoothstep(0.,.14,e));
-col+=vec3(1.,.5,.1)*g2*2.2;col=mix(col,vec3(1.,.8,.5),g2*g2*.5);a=max(a,g2*.9);
-vec2 gg=u*vec2(70.,40.)+vec2(0.,-t*5.);float spk=step(.9,h(floor(gg)+floor(t*9.)))*smoothstep(.55,0.,length(fract(gg)-.5));
-col+=vec3(1.,.72,.3)*spk*g2*3.5;a=max(a,spk*g2);}
+col+=vec3(1.,.5,.1)*g2*2.2;col=mix(col,vec3(1.,.8,.5),g2*g2*.5);a=max(a,g2*.9);}
 gl_FragColor=vec4(col*a,a);}`;
 function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
 try{gl=c.getContext('webgl',{antialias:false})||c.getContext('experimental-webgl')}catch(e){}
