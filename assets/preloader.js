@@ -1,6 +1,7 @@
 (function(){var p=document.getElementById('bpre'),d=document.documentElement;if(!p||!d.classList.contains('bpre-on'))return;
-var S0=document.currentScript&&document.currentScript.src,LG=S0?new URL('img/bres-logo-bila.webp',S0).href:'assets/img/bres-logo-bila.webp';
-p.innerHTML='<canvas></canvas><span class="bpre-line"><i></i></span><div class="bpre-n"><b>0</b><i>%</i><small>Kliknutím přeskočit</small></div><div class="bpre-in"><div class="bpre-logo" style="--lg:url('+LG+')"><img src="'+LG+'" alt="" width="320" height="312"></div><p><span>Váš</span> <span>partner</span> <span>v</span> <span>oblasti</span> <span>tepelné</span> <span>energie</span></p></div>';
+var MIN=4500,MAX=6000;/* nejkratší a nejdelší doba zobrazení v ms od začátku načítání (MAX musí být o 2 s menší než animace bpreFail v preloader.css) */
+var S0=document.currentScript&&document.currentScript.src,LG=S0?new URL('img/bres-logo-bila-l.webp',S0).href:'assets/img/bres-logo-bila-l.webp';
+p.innerHTML='<canvas></canvas><span class="bpre-line"><i></i></span><div class="bpre-n"><b>0</b><i>%</i><small>Kliknutím přeskočit</small></div><div class="bpre-in"><div class="bpre-logo" style="--lg:url('+LG+')"><img src="'+LG+'" alt="" width="520" height="507"></div><p><span>Váš</span> <span>partner</span> <span>v</span> <span>oblasti</span> <span>tepelné</span> <span>energie</span></p></div>';
 var c=p.querySelector('canvas'),ln=p.querySelector('.bpre-line i'),nb=p.querySelector('.bpre-n b'),hint=p.querySelector('.bpre-n small'),t0=performance.now(),done=false,tF=0,vF=0,tB=0,raf=0,gl=null,uS,uT,uR,uG,uX,shown=-1,rev=0,v=0,real=20,last=0,sc=1,fr=[],cnt=0,slow=false,SL=34,K=innerWidth<700?.42:.58;
 /* Oheň a kouř: celoobrazovkový shader (WebGL) z šumu. Plameny šlehají ze spodu i z náhodných míst, kouř je prosvícený ohněm (oranžová) a oblohou (modrá). Při odchodu oheň preloader „vypálí“ zespodu nahoru. */
 var FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -117,18 +118,18 @@ function rz(){c.width=Math.ceil(innerWidth*K*sc);c.height=Math.ceil(innerHeight*
 function rm(){cancelAnimationFrame(raf);document.removeEventListener('keydown',kd);d.classList.remove('bpre-on');setTimeout(function(){d.classList.remove('bpre-rev')},900);p.remove()}
 function kd(e){if(e.key==='Escape'&&performance.now()-t0>500)out(true)}
 function frame(n){var dt=Math.min(.1,(n-last)/1000||.016),s=Math.max(0,(n-t0)/1000),X=0,g=Math.min(1,s/.8),f,m;
-if(!done){v+=(Math.min(real,94*(1-Math.exp(-s*2.2)))-v)*Math.min(1,dt*8)}
+if(!done){v+=(Math.min(real,94*(1-Math.pow(1-Math.min(1,s/(MIN/1000)),2)))-v)*Math.min(1,dt*8)}
 else{f=(n-tF)/1000;if(!tB){v=vF+(100-vF)*Math.min(1,f/.25);if(f>=.25){tB=n;p.classList.add('bout');if(!gl||slow){p.classList.add('bfade');d.classList.add('bpre-rev');setTimeout(rm,600)}}}else{v=100;X=Math.min(1,(n-tB)/950);X=X<.5?4*X*X*X:1-Math.pow(-2*X+2,3)/2}}
 if(gl&&!slow&&!done&&last&&++cnt>2){fr.push(n-last);if(n-last>220||fr.length>=5){m=n-last>220?n-last:fr.reduce(function(x,y){return x+y},0)/fr.length;fr=[];if(m>SL){if(sc>.5){sc*=.7;rz()}else{slow=true;out(true)}}}}
 last=n;
-p.style.setProperty('--fk',Math.max(.2,1+.25*Math.sin(s*11+Math.sin(s*3)*2)+.1*Math.sin(s*23)+1.1*Math.exp(-Math.pow((s-1.05)/.22,2))).toFixed(3));
+p.style.setProperty('--fk',Math.max(.2,1+.25*Math.sin(s*11+Math.sin(s*3)*2)+.1*Math.sin(s*23)+1.1*Math.exp(-Math.pow((s-1.05)/.22,2))+1.1*Math.exp(-Math.pow((s-3.55)/.22,2))).toFixed(3));
 if(X>.3&&!rev){rev=1;d.classList.add('bpre-rev')}
 ln.style.transform='scaleX('+v/100+')';if(Math.round(v)!==shown){shown=Math.round(v);nb.textContent=shown}
 if(gl&&!slow){gl.uniform1f(uT,s+7);gl.uniform1f(uG,g*g*(3-2*g));gl.uniform1f(uS,s);gl.uniform1f(uX,X);gl.drawArrays(gl.TRIANGLES,0,3);if(X>=1){rm();return}}
 raf=requestAnimationFrame(frame)}
 raf=requestAnimationFrame(frame);
 function out(fast){if(done)return;done=true;tF=performance.now()-(fast?250:0);vF=v;setTimeout(rm,2800)}
-function ready(){real=100;setTimeout(out,Math.max(0,1700-(performance.now()-t0)))}
+function ready(){real=100;setTimeout(out,Math.max(0,MIN-(performance.now()-t0)))}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){real=Math.max(real,45)});
 var hi=document.querySelector('.hero img[fetchpriority="high"]');function hd(){real=Math.max(real,80)}
 if(!hi||(hi.complete&&hi.naturalWidth))hd();else hi.addEventListener('load',hd);
@@ -136,4 +137,4 @@ function bl(e){e.preventDefault()}p.addEventListener('wheel',bl,{passive:false})
 p.addEventListener('click',function(){if(performance.now()-t0>500)out(true)});document.addEventListener('keydown',kd);
 if(matchMedia('(hover:none)').matches)hint.textContent='Klepnutím přeskočit';
 if(document.readyState==='complete')ready();else addEventListener('load',ready);
-setTimeout(out,3500)})();
+setTimeout(out,MAX)})();
