@@ -35,3 +35,10 @@
 @keyframes bpreFail{to{opacity:0;visibility:hidden}}
 @media(max-width:700px){#bpre{padding-bottom:3vh}.bpre-in img{width:min(84vw,420px)}.bpre-in p{font-size:11.5px;letter-spacing:.16em}}
 @media print{#bpre{display:none!important}}
+
+/* --- tlačítko Přeskočit (viditelné, dostupné z klávesnice) --- */
+.bpre-skip{position:absolute;z-index:5;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));min-height:44px;padding:0 24px;background:rgba(9,18,41,.35);color:#fff;border:1px solid rgba(255,255,255,.6);font:inherit;font-size:15px;font-weight:500;letter-spacing:.08em;cursor:pointer;opacity:0;animation:bpreBtn .8s .7s ease forwards;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.bpre-skip:hover{background:rgba(255,255,255,.18);border-color:#fff}
+.bpre-skip:focus-visible{outline:3px solid #FF6B14;outline-offset:3px}
+@keyframes bpreBtn{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bpre-skip{animation:none;opacity:1}}
