@@ -8,11 +8,11 @@
 .bpre-on #bpre canvas{will-change:transform;animation:bpreCam 5.6s cubic-bezier(.25,.5,.3,1) both}
 .bpre-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s ease,transform .7s cubic-bezier(.4,0,.2,1),filter .45s}
 #bpre.bout .bpre-in{opacity:0;transform:scale(1.08);filter:blur(6px)}
-.bpre-in:before{content:"";position:absolute;inset:-70px -160px;z-index:-1;background:radial-gradient(ellipse,rgba(9,18,41,.8),transparent 68%)}
+.bpre-in:before{content:"";position:absolute;inset:-80px -200px -110px;z-index:-1;background:radial-gradient(ellipse,rgba(9,18,41,.9),rgba(9,18,41,.6) 48%,transparent 74%)}
 .bpre-logo{position:relative;animation:bpreWipe .9s cubic-bezier(.6,.05,.25,1) .1s backwards}
 .bpre-logo:after{content:"";position:absolute;inset:0;-webkit-mask:var(--lg) center/contain no-repeat;mask:var(--lg) center/contain no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:130% 0;animation:bpreSheen .8s ease-in-out .85s both,bpreSheen2 .8s ease-in-out 3.3s forwards}
 .bpre-in img{display:block;width:clamp(300px,min(44vw,70vmin),640px);height:auto;filter:drop-shadow(0 0 calc(22px*var(--fk,1)) rgba(255,107,20,calc(.35*var(--fk,1)))) drop-shadow(0 0 40px rgba(9,18,41,.8))}
-.bpre-in p{margin:clamp(20px,3.2vmin,34px) 0 0;max-width:92vw;padding:0 16px;font-size:clamp(12.5px,.9vw + 8px,16px);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(9,18,41,.8)}
+.bpre-in p{margin:clamp(20px,3.2vmin,34px) 0 0;max-width:92vw;padding:0 16px;font-size:clamp(12.5px,.9vw + 8px,16px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px rgba(9,18,41,.95),0 0 5px rgba(9,18,41,.9),0 1px 2px rgba(9,18,41,.9)}
 .bpre-in p span{display:inline-block;animation:bpreWord .55s cubic-bezier(.2,.7,.2,1) backwards}
 .bpre-in p span:nth-child(1){animation-delay:.5s}.bpre-in p span:nth-child(2){animation-delay:.56s}.bpre-in p span:nth-child(3){animation-delay:.62s}.bpre-in p span:nth-child(4){animation-delay:.68s}.bpre-in p span:nth-child(5){animation-delay:.74s}.bpre-in p span:nth-child(6){animation-delay:.8s}
 .bpre-line{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.08);transition:opacity .4s}
@@ -39,6 +39,13 @@
 /* --- tlačítko Přeskočit (viditelné, dostupné z klávesnice) --- */
 .bpre-skip{position:absolute;z-index:5;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));min-height:44px;padding:0 24px;background:rgba(9,18,41,.35);color:#fff;border:1px solid rgba(255,255,255,.6);font:inherit;font-size:15px;font-weight:500;letter-spacing:.08em;cursor:pointer;opacity:0;animation:bpreBtn .8s .7s ease forwards;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .bpre-skip:hover{background:rgba(255,255,255,.18);border-color:#fff}
-.bpre-skip:focus-visible{outline:3px solid #FF6B14;outline-offset:3px}
+.bpre-skip:focus,.bpre-skip:focus-visible{outline:none}
+.kbd .bpre-skip:focus-visible{outline:3px solid #FF6B14;outline-offset:3px}
 @keyframes bpreBtn{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.bpre-skip{animation:none;opacity:1}}
+
+/* --- záblesk loga po dočtení (100 %) --- */
+.bflash .bpre-logo:after{animation:bpreFlashSweep .5s ease-out both}
+.bflash .bpre-in img{animation:bpreHit .6s ease-out both}
+@keyframes bpreFlashSweep{from{background-position:130% 0}to{background-position:-30% 0}}
+@keyframes bpreHit{0%{transform:scale(1)}30%{transform:scale(1.04)}100%{transform:scale(1)}}
