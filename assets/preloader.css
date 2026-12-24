@@ -61,16 +61,13 @@
 @keyframes bpreStar{0%{opacity:0;transform:scale(.1) rotate(-30deg)}28%{opacity:1;transform:scale(1) rotate(0)}58%{opacity:1;transform:scale(1.18) rotate(12deg)}100%{opacity:0;transform:scale(.35) rotate(40deg)}}
 @media(prefers-reduced-motion:reduce){.bflash .bpre-star,.bflash .bpre-bloom{animation:none}}
 
-/* --- 1) kroky podle počítadla --- */
-.bpre-steps{display:flex;justify-content:center;gap:clamp(16px,2.6vw,38px);margin:clamp(20px,3.2vmin,34px) 0 0;padding:0;list-style:none;font-size:clamp(11px,.5vw + 7px,14px);font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 0 12px rgba(9,18,41,.95),0 1px 2px rgba(9,18,41,.9)}
-.bpre-steps li{display:flex;align-items:center;gap:.7em;color:rgba(255,255,255,.4);transition:color .45s}
-.bpre-steps li:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;transition:background .45s,box-shadow .45s}
-.bpre-steps li.on{color:#fff}.bpre-steps li.on:before{background:#FF6B14;box-shadow:0 0 12px 2px rgba(255,107,20,.85)}
-.bpre-steps li.done{color:rgba(255,255,255,.88)}.bpre-steps li.done:before{background:#FF6B14}
-@media(max-width:560px){.bpre-steps{flex-direction:column;align-items:flex-start;gap:8px}}
 /* --- 2) firemní tmavě modrá vrstva nad kouřem (oheň dole zůstává jasný), při vypalování se vytrácí --- */
 #bpre.bgl:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--tn,1);background:linear-gradient(to bottom,rgba(12,26,66,.6) 0%,rgba(12,26,66,.46) 38%,rgba(12,26,66,.16) 70%,transparent 90%)}
 .bpre-n,.bpre-line{z-index:2}
 /* --- 3) jiskry při záblesku --- */
 .bpre-sp{position:absolute;left:98.3%;top:4.5%;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;background:radial-gradient(circle,#fff 0,#FFD08A 45%,#FF6B14 100%);box-shadow:0 0 12px 4px rgba(255,160,70,.9);opacity:0;pointer-events:none;animation:bpreSpark 1s cubic-bezier(.12,.7,.3,1) both}
 @keyframes bpreSpark{0%{opacity:0;transform:translate(0,0) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + var(--g))) scale(.25)}}
+
+/* --- 4) chvění horkého vzduchu nad logem (SVG filtr, jen na počítačích; při slabém výkonu se vypne dřív než kvalita ohně) --- */
+.bpre-fx{position:absolute;width:0;height:0;overflow:hidden}
+.bheat .bpre-in img{filter:url(#bpreHeat) drop-shadow(0 0 calc(22px*var(--fk,1)) rgba(255,107,20,calc(.35*var(--fk,1)))) drop-shadow(0 0 40px rgba(9,18,41,.8))}
