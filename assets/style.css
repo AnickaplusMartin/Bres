@@ -208,3 +208,14 @@ main:focus{outline:none}
 @media(max-width:560px){.map.gmap{min-height:400px}}
 /* Větší plocha pro klepnutí na telefonu: telefony, e-maily a odkazy „více“ */
 @media(max-width:900px),(pointer:coarse){.art li a[href^="tel:"],.art li a[href^="mailto:"],.ft a[href^="tel:"],.ft a[href^="mailto:"]{display:inline-block;padding:11px 0;margin:-11px 0}.more{display:inline-block;padding:8px 0}}
+/* Reference: jednotné karty */
+.rc img{height:auto;aspect-ratio:4/3;object-fit:cover}
+.rtile{display:flex;flex-direction:column}
+.rtile[hidden]{display:none}
+.rtile .rimg{height:auto;aspect-ratio:16/9;object-fit:cover}
+.rtile .tile-more{margin-top:auto;padding-top:14px}
+/* Kompaktní pás „poradit nebo poptat projekt“ */
+.cta{padding:32px 0}
+.cta h2{font-size:clamp(19px,2vw,24px)}
+.cta a.tel{font-size:21px}
+@media(max-width:700px){.hero .bg picture img{object-position:28% 50%}}
