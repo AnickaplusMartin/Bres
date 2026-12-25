@@ -219,3 +219,4 @@ main:focus{outline:none}
 .cta h2{font-size:clamp(19px,2vw,24px)}
 .cta a.tel{font-size:21px}
 @media(max-width:700px){.hero .bg picture img{object-position:28% 50%}}
+@media(max-width:700px){.hero .bg picture img[src*="model-kotelny"]{object-position:66% 50%}}
