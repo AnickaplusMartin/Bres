@@ -67,7 +67,3 @@
 /* --- 3) jiskry při záblesku --- */
 .bpre-sp{position:absolute;left:98.3%;top:4.5%;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;background:radial-gradient(circle,#fff 0,#FFD08A 45%,#FF6B14 100%);box-shadow:0 0 12px 4px rgba(255,160,70,.9);opacity:0;pointer-events:none;animation:bpreSpark 1s cubic-bezier(.12,.7,.3,1) both}
 @keyframes bpreSpark{0%{opacity:0;transform:translate(0,0) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + var(--g))) scale(.25)}}
-
-/* --- 4) chvění horkého vzduchu nad logem (SVG filtr, jen na počítačích; při slabém výkonu se vypne dřív než kvalita ohně) --- */
-.bpre-fx{position:absolute;width:0;height:0;overflow:hidden}
-.bheat .bpre-in img{filter:url(#bpreHeat) drop-shadow(0 0 calc(22px*var(--fk,1)) rgba(255,107,20,calc(.35*var(--fk,1)))) drop-shadow(0 0 40px rgba(9,18,41,.8))}
